@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Highlight — Free Discord Bot Hosting & Utilities</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --border: #222a3a;
+      --text: #f3f6fc;
+      --muted: #9aa5b8;
+      --accent: #5865f2;
+      --accent-hover: #4752c4;
+      --green: #3ba55d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #171e31 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 14, 20, 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 72px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(59, 165, 93, 0.12);
+      border: 1px solid rgba(59, 165, 93, 0.3);
+      color: #6fe094;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 36px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Features */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Plans */
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 36px;
+      max-width: 460px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .price {
+      font-size: 3rem;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .plan-list {
+      list-style: none;
+      text-align: left;
+      margin: 24px 0 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .plan-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .plan-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 14px;
+        font-size: 0.85rem;
+      }
+      .hide-mobile {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="/" class="brand">
+          <span class="brand-dot"></span>
+          Highlight
+        </a>
+        <div class="nav-links">
+          <a href="#features" class="hide-mobile">Features</a>
+          <a href="#pricing" class="hide-mobile">Pricing</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://discord.gg/3By34HJqDC" target="_blank" rel="noopener" class="btn btn-primary">Support Discord</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">● Currently Free to Use</div>
+        <h1>Simple, Fast Discord Bot Hosting &amp; Utilities</h1>
+        <p>
+          Highlight is built by HighlightDevelopment to keep your Discord community running smoothly—with moderation tools, activity tracking, and reliable hosting on a clean, modern stack.
+        </p>
+        <div class="hero-actions">
+          <a href="https://discord.gg/3By34HJqDC" target="_blank" rel="noopener" class="btn btn-primary">Join Discord / Open Ticket</a>
+          <a href="#features" class="btn btn-secondary">Explore Features</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Everything Your Server Needs</h2>
+        <p class="section-sub">Lightweight, customizable, and designed with privacy controls built in.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Always-On Reliability</h3>
+            <p>Hosted on dedicated cloud infrastructure behind Cloudflare DNS and SSL for fast, encrypted responses.</p>
+          </div>
+          <div class="card">
+            <h3>Moderation &amp; Security</h3>
+            <p>Built-in antinuke, antiraid, audit log tracking, and moderation cases to help protect your Discord community.</p>
+          </div>
+          <div class="card">
+            <h3>Privacy First</h3>
+            <p>Use <code>/privacy</code> anytime to control activity tracking, delete nickname history, or clear your stored usage data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <h2 class="section-title">Pricing</h2>
+        <p class="section-sub">Get started today with zero upfront cost.</p>
+        <div class="plan-card">
+          <h3>Community Access</h3>
+          <div class="price">$0 <span>/ month</span></div>
+          <ul class="plan-list">
+            <li>✓ Full access to Highlight bot features</li>
+            <li>✓ Self-service privacy controls (<code>/privacy</code>)</li>
+            <li>✓ Community &amp; ticket support via Discord</li>
+            <li>✓ Protected by Cloudflare SSL</li>
+          </ul>
+          <a href="https://discord.gg/3By34HJqDC" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">Get Started</a>
+          <p style="margin-top: 14px; font-size: 0.8rem; color: var(--muted);">
+            Currently free. Subject to our <a href="terms.html" style="text-decoration: underline;">Terms of Service</a>, including the right to modify, introduce pricing, or discontinue the service.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 HighlightDevelopment. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://discord.gg/3By34HJqDC" target="_blank" rel="noopener">Support / Tickets</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
